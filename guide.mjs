@@ -53,11 +53,14 @@ function guide(t,data,en){
  <div class="atlas"><div id="citymap" aria-label="${t('Χάρτης Θεσσαλονίκης','Map of Thessaloniki')}"></div><div id="places"></div></div></section>`
 }
 
+function sanityPhotoUrl(photo){
+ const match=/^image-([a-zA-Z0-9]+-\d+x\d+)-([a-z]+)$/.exec(photo?.asset?._ref)
+ return match?'https://cdn.sanity.io/images/b79lwwx6/production/'+match[1]+'.'+match[2]:''
+}
 function photoStrip(travel,key,en){
  const cards=(travel[key]||[]).map((photo,i)=>{
-  const match=/^image-([a-zA-Z0-9]+-\d+x\d+)-([a-z]+)$/.exec(photo.asset?._ref)
-  if(!match)return ''
-  const url='https://cdn.sanity.io/images/b79lwwx6/production/'+match[1]+'.'+match[2]
+  const url=sanityPhotoUrl(photo)
+  if(!url)return ''
   const caption=escapeHtml((en?photo.captionEn:photo.caption)||photo.caption||photo.captionEn||('Thessaloniki · '+(i+1)))
   return `<button type="button"><img loading="lazy" decoding="async" src="${url}?w=840&auto=format" data-full="${url}?w=1600&auto=format" alt="${caption}">${key==='terracePhotos'?'':'<span>'+caption+'</span>'}</button>`
  }).join('')
