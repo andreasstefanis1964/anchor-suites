@@ -20,3 +20,8 @@ The Worker caches those files from the pinned public commit via images.json.
 
 The preview domain is marked noindex. No DNS changes or automatic deployment
 from GitHub. Keep gh-pages intact until domain migration is verified.
+
+The bilingual travel guide is in guide.mjs. Map locations and categories are
+in client.js. Leaflet uses OpenStreetMap tiles with attribution. Navigation
+opens Google Maps. The Worker serves /weather from MET Norway Locationforecast,
+with a Yr forecast link as fallback. Local preview has no weather endpoint.
