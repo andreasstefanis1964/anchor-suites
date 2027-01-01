@@ -28,7 +28,7 @@ export function render(data,en){
  const pics=gallery.length?gallery:Array.from({length:7},(_,i)=>'/photos/'+i+'.webp')
  const sunset=sanityPhotoUrl((data._id?data:fallback).terracePhotos?.find(photo=>photo._key==='photo6972'))
  const slides=[...new Set([image(data.hero)?escapeHtml(data.hero)+'?w=1920&auto=format':pics[0],...pics.slice(0,4)])]
- if(sunset)slides.splice(1,0,sunset+'?w=1800&auto=format')
+ if(sunset)slides.unshift(sunset+'?w=1800&auto=format')
  const alt=t(['Υπνοδωμάτιο με κρεβάτι με ουρανό','Υδρομασάζ στη βεράντα','Το κρεβάτι της σουίτας','Γραφείο και καθρέφτης','Φωτιστικό στο υπνοδωμάτιο','Χώρος εργασίας','Καθιστικό'],['Canopy bedroom','Terrace hot tub','Suite bed','Desk and mirror','Bedroom pendant','Workspace','Living area'])
  const suite=t('Οι σουίτες','The suites'),photos=t('Φωτογραφίες','Gallery'),area=t('Τοποθεσία','Location'),contact=t('Επικοινωνία','Contact')
  const logo=`<a class="brand" href="#top"><img src="/logo.webp" width="72" height="72" alt="Anchor Suites Thessaloniki"></a>`
