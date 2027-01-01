@@ -1,2 +1,22 @@
-# anchor-suites
-GitHub Pages
+# Anchor Suites
+
+Greek at / and English at /en/. Node 22+ with no package dependencies.
+
+    node build.mjs
+    node preview.mjs
+
+Open http://127.0.0.1:4188 for a local preview using property.json.
+Upload the generated ES module worker.mjs to the Cloudflare Worker
+anchor-suites-preview after code changes. No credentials in the repository.
+
+The Worker reads the published property document from the Sanity CDN on each
+page request with a 2.5 second timeout. Publish edits in
+https://anchor-suites-thessaloniki.sanity.studio/ . The optional cover and
+gallery replace the default carousel images and gallery. The two section
+images are fixed. schema.json mirrors the hosted Studio configuration.
+Keep property.json updated for outages. The default WebP files in photos/
+are copies from gh-pages at d2917241a131ba5627664a7fae6ca6c188241895.
+The Worker caches those files from the pinned public commit via images.json.
+
+The preview domain is marked noindex. No DNS changes or automatic deployment
+from GitHub. Keep gh-pages intact until domain migration is verified.

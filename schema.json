@@ -1,0 +1,82 @@
+{
+  "type": "document",
+  "name": "property",
+  "title": "Anchor Suites",
+  "fields": [
+    {
+      "name": "name",
+      "title": "Όνομα",
+      "type": "string"
+    },
+    {
+      "name": "intro",
+      "title": "Εισαγωγή",
+      "type": "text"
+    },
+    {
+      "name": "introEn",
+      "title": "Introduction",
+      "type": "text"
+    },
+    {
+      "name": "suite",
+      "title": "Περιγραφή",
+      "type": "text"
+    },
+    {
+      "name": "suiteEn",
+      "title": "Suite description",
+      "type": "text"
+    },
+    {
+      "name": "location",
+      "title": "Τοποθεσία",
+      "type": "text"
+    },
+    {
+      "name": "locationEn",
+      "title": "Location",
+      "type": "text"
+    },
+    {
+      "name": "address",
+      "title": "Διεύθυνση",
+      "type": "string"
+    },
+    {
+      "name": "addressEn",
+      "title": "Address",
+      "type": "string"
+    },
+    {
+      "name": "phone",
+      "title": "Τηλέφωνο",
+      "type": "string"
+    },
+    {
+      "name": "email",
+      "title": "Email",
+      "type": "string"
+    },
+    {
+      "name": "booking",
+      "title": "Κρατήσεις",
+      "type": "url"
+    },
+    {
+      "name": "cover",
+      "title": "Κεντρική φωτογραφία",
+      "type": "image"
+    },
+    {
+      "name": "gallery",
+      "title": "Φωτογραφίες",
+      "type": "array",
+      "of": [
+        {
+          "type": "image"
+        }
+      ]
+    }
+  ]
+}
