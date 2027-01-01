@@ -3,6 +3,7 @@ const escapeHtml=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').rep
 export default {
  async fetch(req){
   const path=new URL(req.url).pathname
+  if(path==="/logo.webp")return new Response(Uint8Array.from(atob(logoBytes),c=>c.charCodeAt(0)),{headers:{'Content-Type':'image/webp','Cache-Control':'public,max-age=86400'}})
   if(path==="/weather")return weather()
   if(/^\/photos\/[0-7]\.webp$/.test(path)){
    const r=await fetch('https://raw.githubusercontent.com/andreasstefanis1964/anchor-suites/d2917241a131ba5627664a7fae6ca6c188241895/assets/images/'+files[Number(path[8])],{cf:{cacheEverything:true,cacheTtl:86400}})
@@ -28,11 +29,11 @@ export function render(data,en){
  const slides=[...new Set([image(data.hero)?escapeHtml(data.hero)+'?w=1920&auto=format':pics[0],...pics.slice(0,4)])]
  const alt=t(['Υπνοδωμάτιο με κρεβάτι με ουρανό','Υδρομασάζ στη βεράντα','Το κρεβάτι της σουίτας','Γραφείο και καθρέφτης','Φωτιστικό στο υπνοδωμάτιο','Χώρος εργασίας','Καθιστικό'],['Canopy bedroom','Terrace hot tub','Suite bed','Desk and mirror','Bedroom pendant','Workspace','Living area'])
  const suite=t('Οι σουίτες','The suites'),photos=t('Φωτογραφίες','Gallery'),area=t('Τοποθεσία','Location'),contact=t('Επικοινωνία','Contact')
- const logo=`<a class="brand" href="#top"><svg viewBox="0 0 48 52" width="40" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="24" cy="8" r="5"/><path d="M24 13V49M12 19H36M4 29Q6 42 24 48Q42 42 44 29M2 36L4 28 11 33M37 33L44 28 46 36"/></svg><span>ANCHOR<small>SUITES</small></span></a>`
+ const logo=`<a class="brand" href="#top"><img src="/logo.webp" width="72" height="72" alt="Anchor Suites Thessaloniki"></a>`
  const cta=`<a class="book" href="${book}">${t('Κράτηση','Book now')} <span>↗</span></a>`
  const arrows=`<button data-dir="-1" aria-label="${t('Προηγούμενη','Previous')}">←</button><button data-dir="1" aria-label="${t('Επόμενη','Next')}">→</button>`
  return `<!doctype html><html lang="${t('el','en')}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
- <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 52'%3E%3Crect width='48' height='52' rx='8' fill='%23332e2b'/%3E%3Cg fill='none' stroke='white' stroke-width='3'%3E%3Ccircle cx='24' cy='8' r='5'/%3E%3Cpath d='M24 13V48M12 19H36M4 29Q6 42 24 48Q42 42 44 29M2 36L4 28 11 33M37 33L44 28 46 36'/%3E%3C/g%3E%3C/svg%3E"><title>${field('name')} | ${t('Σουίτες με υδρομασάζ στη Θεσσαλονίκη','Suites with hot tubs in Thessaloniki')}</title>
+ <link rel="icon" type="image/webp" href="/logo.webp"><title>${field('name')} | ${t('Σουίτες με υδρομασάζ στη Θεσσαλονίκη','Suites with hot tubs in Thessaloniki')}</title>
  <meta name="description" content="${local('intro')}"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin><style>${css}</style>
  <body id="top"> <header><div class="sky"><a id="weather" href="https://www.yr.no/en/forecast/daily-table/2-734077/Greece/Central%20Macedonia/Thessaloniki/Thessaloniki">${t('Καιρός στη Θεσσαλονίκη','Thessaloniki weather')} ↗</a><a href="https://api.met.no/doc/License">MET Norway</a></div>${logo}<nav id="links"><a href="#suites">${suite}</a><a href="#gallery">${photos}</a><a href="#location">${area}</a><a href="#arrival">${t('Πρόσβαση','Getting here')}</a><a href="#metro">${t('Μετρό','Metro')}</a><a href="#explore">${t('Χάρτης','Map')}</a><a href="#contact">${contact}</a></nav>
  <div class="actions"><a href="${t('/en/','/')}" lang="${t('en','el')}" aria-label="${t('English','Ελληνικά')}"><span aria-hidden="true">${t('🇬🇧','🇬🇷')}</span> <b>${t('EN','ΕΛ')}</b></a>${cta}<button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menu">☰</button></div></header>

@@ -17,23 +17,29 @@ function guide(t,data,en){
  const modeOf=p=>['transit','walking','driving','bicycling'].includes(p.mode)?p.mode:'walking'
  const point=p=>[local(p,'name'),p.lat,p.lon,local(p,'detail'),modeOf(p)]
  const home=point(valid(map.hotel)?map.hotel:savedGuide.cityMap.hotel)
- const hotel=home.slice(1,3).join(',')
+ const localEnglishAddress=map.hotel?.detailEn||home[3]
+ const hotel=[home[0],localEnglishAddress,'Thessaloniki'].join(', ')
  const categories=(map.categories||[]).filter(c=>local(c,'name'))
  const groups=categories.map(c=>({
   inbound:['arrival','metro'].includes(c.kind),
   points:(c.points||[]).filter(p=>valid(p)&&!p.hidden&&local(p,'name')).map(point)
  }))
- const mapData=JSON.stringify({home,groups}).replaceAll('<','\\u003c')
+ const mapData=JSON.stringify({home,groups,hotel}).replaceAll('<','\\u003c')
  const jump=(kind,key)=>{
   const i=categories.findIndex(c=>c.kind===kind)
   return i<0?'':`<a href="#explore" class="jump" data-filter="${i}">${label(key)} ↓</a>`
  }
  const directions=(origin,mode)=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(hotel)+'&travelmode='+mode+(origin?'&origin='+encodeURIComponent(origin):'')
+ const embedded=(origin,mode)=>{
+  const flags={walking:'w',driving:'d',transit:'r',bicycling:'b'}
+  const params=new URLSearchParams({output:'embed',hl:en?'en':'el',...(origin?{saddr:origin,daddr:hotel,dirflg:flags[mode]}:{q:hotel,z:16})})
+  return 'https://maps.google.com/maps?'+escapeHtml(params)
+ }
  const route=t('Διαδρομή στον χάρτη','Map directions')
  const choices=(travel.routes||[]).map(r=>[escapeHtml(local(r,'name')),escapeHtml(local(r,'description')),r.origin,modeOf(r),r.icon])
  const hours=local(travel,'hoursUrl')
  return `<section class="travel" id="arrival"><div class="label">04 &nbsp; / &nbsp; ${t('Πρόσβαση','Travel')}</div>
- <h2>${label('title')}</h2><div class="routes">${choices.map(([name,description,origin,mode,icon])=>`<article><svg viewBox="0 0 32 32" width="36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="${['M3 15l11-5V5q2-6 4 0v5l11 5v4l-11-3v8l4 3v2l-6-1-6 1v-2l4-3v-8L3 19Z','M4 16l12-5 12 5-4 9-8-3-8 3Z M8 14V7h16v7M13 7V3h6v4M16 11v11M2 29l6-2 8 2 8-2 6 2','M4 15l4-9h16l4 9v10H4ZM4 15h24M7 25v4m18-4v4M7 20h4m10 0h4'][icon==='air'?0:icon==='ship'?1:2]}"/></svg><h3>${name}</h3><p>${description}</p><a class="map" href="${directions(origin,mode)}">${route} ↗</a></article>`).join('')}</div>
+ <h2>${label('title')}</h2><div class="routes">${choices.map(([name,description,origin,mode,icon])=>`<article><svg viewBox="0 0 32 32" width="36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="${['M3 15l11-5V5q2-6 4 0v5l11 5v4l-11-3v8l4 3v2l-6-1-6 1v-2l4-3v-8L3 19Z','M4 16l12-5 12 5-4 9-8-3-8 3Z M8 14V7h16v7M13 7V3h6v4M16 11v11M2 29l6-2 8 2 8-2 6 2','M4 15l4-9h16l4 9v10H4ZM4 15h24M7 25v4m18-4v4M7 20h4m10 0h4'][icon==='air'?0:icon==='ship'?1:2]}"/></svg><h3>${name}</h3><p>${description}</p><iframe title="${name} · ${route}" src="${embedded(origin,mode)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><a target="_blank" rel="noopener" class="map" href="${directions(origin,mode)}">${route} ↗</a></article>`).join('')}</div>
  ${jump('arrival','arrivalLink')}</section>
  <section id="metro"><div class="label">05 &nbsp; / &nbsp; ${label('line')}</div>
  <h2>${label('metroTitle')}</h2>

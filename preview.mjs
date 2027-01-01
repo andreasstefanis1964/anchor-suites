@@ -2,7 +2,7 @@ import {createServer} from 'node:http'
 import {readFileSync} from 'node:fs'
 import {render} from './worker.mjs'
 createServer((req,res)=>{
- if(/^\/photos\/[0-7]\.webp$/.test(req.url)){
+ if(req.url==="/logo.webp"||/^\/photos\/[0-7]\.webp$/.test(req.url)){
   res.setHeader('content-type','image/webp')
   return res.end(readFileSync('.'+req.url))
  }

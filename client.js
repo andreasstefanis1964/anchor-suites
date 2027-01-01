@@ -50,7 +50,7 @@ forecast()
 setInterval(forecast,900000)
 select('.actions a').addEventListener('click',e=>e.currentTarget.hash=location.hash)
 addEventListener('scroll',()=>select('header').classList.toggle('solid',scrollY>20),{passive:true})
-const {home,groups}=JSON.parse(select('#map-data').textContent)
+const {home,groups,hotel:hotelAddress}=JSON.parse(select('#map-data').textContent)
 const safeText=value=>value.replaceAll('&','&amp;').replaceAll('<','&lt;')
 addEventListener('DOMContentLoaded',()=>{
  const map=window.L && L.map('citymap',{scrollWheelZoom:false})
@@ -70,7 +70,7 @@ addEventListener('DOMContentLoaded',()=>{
   points.forEach(([title,lat,lon,subtitle,mode],i)=>{
    const name=safeText(title),detail=safeText(subtitle)
    const base='https://www.google.com/maps/dir/?api=1&'
-   const hotel=encodeURIComponent(home.slice(1,3).join(','))
+   const hotel=encodeURIComponent(hotelAddress)
    const place=encodeURIComponent(lat+','+lon)
    const url=base+(!i?'destination='+hotel:inbound?'origin='+place+'&destination='+hotel:'origin='+hotel+'&destination='+place)+'&travelmode='+(i?mode:'driving')
    const link='<a href="'+url+'">'+(i&&inbound?lang('Προς τις σουίτες','To the suites'):lang('Οδηγίες','Directions'))+' ↗</a>'

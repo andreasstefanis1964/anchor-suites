@@ -231,7 +231,7 @@
         "description": "Από τον επιβατικό σταθμό «Μακεδονία» βγείτε προς το κέντρο. Περάστε την Κουντουριώτου προς τα Λαδάδικα και συνεχίστε με τα πόδια στη Ναυμαχίας Έλλης.",
         "descriptionEn": "From the Makedonia passenger terminal, follow signs for the centre. Cross Kountouriotou towards Ladadika and walk to Navmachias Ellis Street.",
         "icon": "ship",
-        "origin": "Makedonia Passenger Terminal, Port of Thessaloniki",
+        "origin": "Επιβατικός Σταθμός Μακεδονία Θεσσαλονίκη",
         "mode": "walking"
       },
       {
