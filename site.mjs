@@ -1,4 +1,4 @@
-const query='*[_id=="4cdf9ebb-387f-495c-8006-39658c6f8599"][0]{..., "hero":cover.asset->url,"pics":gallery[].asset->url}'
+const query='*[_id=="4cdf9ebb-387f-495c-8006-39658c6f8599"][0]{..., "hero":cover.asset->url,"pics":gallery[].asset->url,"cityMap":*[_id=="8883980d-13ed-4728-a6ec-14d0b289896e"][0],"travelGuide":*[_id=="8a810fba-4031-426e-96eb-2dab0b2b0655"][0]}'
 const escapeHtml=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 export default {
  async fetch(req){
@@ -14,7 +14,7 @@ export default {
    const response=await fetch("https://b79lwwx6.apicdn.sanity.io/v2025-02-19/data/query/production?query="+encodeURIComponent(query),{signal:AbortSignal.timeout(2500)})
    data=(await response.json()).result
   }catch{console.warn("Using saved content")}
-  return new Response(render(data||{},path!='/'),{headers:{'Content-Type':'text/html;charset=UTF-8','X-Robots-Tag':new URL(req.url).hostname.endsWith('workers.dev')?'noindex':'all','X-Content-Source':data?'sanity':'snapshot','X-Content-Type-Options':'nosniff'}})
+  return new Response(render(data||{},path!='/'),{headers:{'Content-Type':'text/html;charset=UTF-8','X-Robots-Tag':new URL(req.url).hostname.endsWith('workers.dev')?'noindex':'all','X-Guide-Source':data?.cityMap && data?.travelGuide?'sanity':'snapshot','X-Content-Source':data?'sanity':'snapshot','X-Content-Type-Options':'nosniff'}})
  }
 }
 export function render(data,en){
@@ -50,7 +50,7 @@ export function render(data,en){
  <div class="grid">${pics.map((src,i)=>`<button><img loading="lazy" src="${src}" alt="${gallery.length?photos+' '+(i+1):alt[i]}"></button>`).join('')}</div></section>
  <section class="split" id="location"><img loading="lazy" src="/photos/7.webp" alt="${t('Λευκός Πύργος','White Tower')}"><article><div class="label">03 &nbsp; / &nbsp; ${area}</div>
  <h2>${t('Στα Λαδάδικα','In Ladadika')}</h2><p>${local('location')}</p><p>${local('address')}</p>
- <a class="map" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(data.addressEn||fallback.addressEn)}">${t('Οδηγίες πρόσβασης','Get directions')} ↗</a></article></section>${guide(t)}</main>
+ <a class="map" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(data.addressEn||fallback.addressEn)}">${t('Οδηγίες πρόσβασης','Get directions')} ↗</a></article></section>${guide(t,data,en)}</main>
  <footer id="contact">${logo}<div>${contact}<p><a href="tel:${field('phone').replace(/[^+0-9]/g,'')}">${field('phone')}</a><br><a href="mailto:${field('email')}">${field('email')}</a></p></div><div>Check-in &nbsp; 15:00 – 24:00<p>Check-out &nbsp; ${t('έως','by')} 12:00</p></div>${cta}<small>© Anchor Suites &nbsp; · &nbsp; ${t('Αριθμός άδειας','Licence')} 10607095430</small></footer>
  <dialog aria-label="${photos}"><button class="close" aria-label="${t('Κλείσιμο','Close')}">×</button><img alt=""><div class="controls">${arrows}</div></dialog>
  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin></script><script>${script}</script></body></html>`

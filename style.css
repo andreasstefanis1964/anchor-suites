@@ -149,3 +149,6 @@ header.open nav{display:grid;position:absolute;top:100%;left:0;right:0;backgroun
 .actions b{display:none}
 header .book{padding:12px 10px}
 }
+.travel>.jump{display:inline-block;border-bottom:1px solid;padding-bottom:7px}
+.travel article p,#metro p{white-space:pre-line}
+#places button,.filters button,.metroline span{overflow-wrap:anywhere;min-width:0}

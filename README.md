@@ -21,7 +21,17 @@ The Worker caches those files from the pinned public commit via images.json.
 The preview domain is marked noindex. No DNS changes or automatic deployment
 from GitHub. Keep gh-pages intact until domain migration is verified.
 
-The bilingual travel guide is in guide.mjs. Map locations and categories are
-in client.js. Leaflet uses OpenStreetMap tiles with attribution. Navigation
+Edit the published documents in Sanity Studio:
+- Διαδραστικός χάρτης (cityMap) → Κατηγορίες και σημεία → Σημεία.
+  Reorder categories or points by dragging them. A point needs a name and
+  valid decimal latitude/longitude. Set Απόκρυψη to hide it. Set the category
+  link to Μετρό or Πρόσβαση once each for inbound directions and guide links.
+- Ταξιδιωτικός οδηγός (travelGuide) → Τρόποι πρόσβασης, metro information,
+  station sequence and schedule links. Use HTTPS for links.
+Publish edits on the existing documents. Their IDs are in site.mjs.
+guide-schema.json records the two additional hosted types. guide-data.json
+supplies a local snapshot for outages. Run node build.mjs && node test-guide.mjs.
+
+ Leaflet uses OpenStreetMap tiles with attribution. Navigation
 opens Google Maps. The Worker serves /weather from MET Norway Locationforecast,
 with a Yr forecast link as fallback. Local preview has no weather endpoint.

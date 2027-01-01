@@ -1,0 +1,295 @@
+{
+  "cityMap": {
+    "title": "Η Θεσσαλονίκη στον χάρτη",
+    "titleEn": "Explore Thessaloniki",
+    "hotel": {
+      "name": "Anchor Suites",
+      "nameEn": "Anchor Suites",
+      "lat": 40.634984,
+      "lon": 22.936391,
+      "detail": "Ναυμαχίας Έλλης 4",
+      "detailEn": "4 Navmachias Ellis"
+    },
+    "categories": [
+      {
+        "_type": "categories",
+        "_key": "categories0",
+        "name": "Αξιοθέατα",
+        "nameEn": "Sights",
+        "kind": "other",
+        "points": [
+          {
+            "_type": "points",
+            "_key": "points0",
+            "name": "Λευκός Πύργος",
+            "nameEn": "White Tower",
+            "lat": 40.6264,
+            "lon": 22.9484,
+            "detail": "Λεωφόρος Νίκης",
+            "detailEn": "Nikis Avenue",
+            "mode": "walking"
+          },
+          {
+            "_type": "points",
+            "_key": "points1",
+            "name": "Πλατεία Αριστοτέλους",
+            "nameEn": "Aristotelous Square",
+            "lat": 40.6325,
+            "lon": 22.9409,
+            "detail": "Παραλία",
+            "detailEn": "Waterfront",
+            "mode": "walking"
+          },
+          {
+            "_type": "points",
+            "_key": "points2",
+            "name": "Ροτόντα",
+            "nameEn": "Rotunda",
+            "lat": 40.6332,
+            "lon": 22.9528,
+            "detail": "Πλατεία Αγίου Γεωργίου",
+            "detailEn": "Agios Georgios Square",
+            "mode": "walking"
+          }
+        ]
+      },
+      {
+        "_type": "categories",
+        "_key": "categories1",
+        "name": "Εστιατόρια",
+        "nameEn": "Restaurants",
+        "kind": "other",
+        "points": [
+          {
+            "_type": "points",
+            "_key": "points0",
+            "name": "Παλάτι",
+            "nameEn": "Palati",
+            "lat": 40.63521,
+            "lon": 22.93689,
+            "detail": "Πλατεία Μοριχόβου 3",
+            "detailEn": "3 Morichovou Square",
+            "mode": "walking"
+          },
+          {
+            "_type": "points",
+            "_key": "points1",
+            "name": "Φουλ του Μεζέ",
+            "nameEn": "Full tou Meze",
+            "lat": 40.63493,
+            "lon": 22.93753,
+            "detail": "Κατούνη 3",
+            "detailEn": "3 Katouni Street",
+            "mode": "walking"
+          }
+        ]
+      },
+      {
+        "_type": "categories",
+        "_key": "categories2",
+        "name": "Παραλίες",
+        "nameEn": "Beaches",
+        "kind": "other",
+        "points": [
+          {
+            "_type": "points",
+            "_key": "points0",
+            "name": "Παραλία Περαίας",
+            "nameEn": "Perea Beach",
+            "lat": 40.5101,
+            "lon": 22.9256,
+            "detail": "Θερμαϊκός",
+            "detailEn": "Thermaikos",
+            "mode": "driving"
+          },
+          {
+            "_type": "points",
+            "_key": "points1",
+            "name": "Παραλία Αγίας Τριάδας",
+            "nameEn": "Agia Triada Beach",
+            "lat": 40.5009,
+            "lon": 22.8765,
+            "detail": "Θερμαϊκός",
+            "detailEn": "Thermaikos",
+            "mode": "driving"
+          }
+        ]
+      },
+      {
+        "_type": "categories",
+        "_key": "categories3",
+        "name": "Μουσεία",
+        "nameEn": "Museums",
+        "kind": "other",
+        "points": [
+          {
+            "_type": "points",
+            "_key": "points0",
+            "name": "Αρχαιολογικό Μουσείο",
+            "nameEn": "Archaeological Museum",
+            "lat": 40.6252,
+            "lon": 22.9524,
+            "detail": "Μανόλη Ανδρόνικου 6",
+            "detailEn": "6 Manoli Andronikou",
+            "mode": "walking"
+          },
+          {
+            "_type": "points",
+            "_key": "points1",
+            "name": "Μουσείο Βυζαντινού Πολιτισμού",
+            "nameEn": "Museum of Byzantine Culture",
+            "lat": 40.6239,
+            "lon": 22.9554,
+            "detail": "Λεωφόρος Στρατού 2",
+            "detailEn": "2 Stratou Avenue",
+            "mode": "walking"
+          }
+        ]
+      },
+      {
+        "_type": "categories",
+        "_key": "categories4",
+        "name": "Μετρό",
+        "nameEn": "Metro",
+        "kind": "metro",
+        "points": [
+          {
+            "_type": "points",
+            "_key": "points0",
+            "name": "Σταθμός Βενιζέλου",
+            "nameEn": "Venizelou Metro Station",
+            "lat": 40.63694,
+            "lon": 22.94194,
+            "detail": "Γραμμή 1",
+            "detailEn": "Line 1",
+            "mode": "walking"
+          },
+          {
+            "_type": "points",
+            "_key": "points1",
+            "name": "Σταθμός Δημοκρατίας",
+            "nameEn": "Dimokratias Metro Station",
+            "lat": 40.64111,
+            "lon": 22.93417,
+            "detail": "Γραμμή 1",
+            "detailEn": "Line 1",
+            "mode": "walking"
+          }
+        ]
+      },
+      {
+        "_type": "categories",
+        "_key": "categories5",
+        "name": "Άφιξη",
+        "nameEn": "Arrival",
+        "kind": "arrival",
+        "points": [
+          {
+            "_type": "points",
+            "_key": "points0",
+            "name": "Αεροδρόμιο Μακεδονία",
+            "nameEn": "Macedonia Airport",
+            "lat": 40.5201,
+            "lon": 22.9709,
+            "detail": "SKG",
+            "detailEn": "SKG",
+            "mode": "driving"
+          },
+          {
+            "_type": "points",
+            "_key": "points1",
+            "name": "Λιμάνι Θεσσαλονίκης",
+            "nameEn": "Port of Thessaloniki",
+            "lat": 40.6339,
+            "lon": 22.9345,
+            "detail": "Επιβατικός σταθμός Μακεδονία",
+            "detailEn": "Makedonia Passenger Terminal",
+            "mode": "walking"
+          }
+        ]
+      }
+    ]
+  },
+  "travelGuide": {
+    "routes": [
+      {
+        "_type": "routes",
+        "_key": "routes0",
+        "name": "Αεροπορικώς",
+        "nameEn": "By air",
+        "description": "Από το αεροδρόμιο «Μακεδονία» πάρτε ταξί για τα Λαδάδικα ή το λεωφορείο 1Χ προς το κέντρο (1Ν τη νύχτα).",
+        "descriptionEn": "From Macedonia Airport, take a taxi to Ladadika or catch bus 1X towards the centre (1N at night).",
+        "icon": "air",
+        "origin": "Thessaloniki Airport SKG",
+        "mode": "driving"
+      },
+      {
+        "_type": "routes",
+        "_key": "routes1",
+        "name": "Ακτοπλοϊκώς",
+        "nameEn": "By ferry",
+        "description": "Από τον επιβατικό σταθμό «Μακεδονία» βγείτε προς το κέντρο. Περάστε την Κουντουριώτου προς τα Λαδάδικα και συνεχίστε με τα πόδια στη Ναυμαχίας Έλλης.",
+        "descriptionEn": "From the Makedonia passenger terminal, follow signs for the centre. Cross Kountouriotou towards Ladadika and walk to Navmachias Ellis Street.",
+        "icon": "ship",
+        "origin": "Makedonia Passenger Terminal, Port of Thessaloniki",
+        "mode": "walking"
+      },
+      {
+        "_type": "routes",
+        "_key": "routes2",
+        "name": "Οδικώς",
+        "nameEn": "By car",
+        "description": "Ακολουθήστε τις πινακίδες προς το λιμάνι και τα Λαδάδικα. Για τα τελευταία μέτρα ελέγξτε τη σήμανση των πεζόδρομων και επιλέξτε χώρο στάθμευσης στην περιοχή.",
+        "descriptionEn": "Follow signs for the port and Ladadika. Look out for pedestrian streets near the suites and choose a nearby car park.",
+        "icon": "car",
+        "origin": "",
+        "mode": "driving"
+      }
+    ],
+    "stations": [
+      {
+        "_type": "stations",
+        "_key": "stations0",
+        "name": "Νέος Σιδηροδρομικός Σταθμός",
+        "nameEn": "New Railway Station"
+      },
+      {
+        "_type": "stations",
+        "_key": "stations1",
+        "name": "Δημοκρατίας",
+        "nameEn": "Dimokratias"
+      },
+      {
+        "_type": "stations",
+        "_key": "stations2",
+        "name": "Βενιζέλου",
+        "nameEn": "Venizelou"
+      },
+      {
+        "_type": "stations",
+        "_key": "stations3",
+        "name": "Αγίας Σοφίας",
+        "nameEn": "Agias Sofias"
+      }
+    ],
+    "walkOrigin": "Venizelou Metro Station, Thessaloniki",
+    "hoursUrl": "https://www.thessmetro.gr/",
+    "hoursUrlEn": "https://www.thessmetro.gr/en/",
+    "title": "Πώς θα έρθετε",
+    "titleEn": "Getting here",
+    "arrivalLink": "Αεροδρόμιο και λιμάνι στον χάρτη",
+    "arrivalLinkEn": "Show airport and port on map",
+    "line": "Γραμμή 1",
+    "lineEn": "Line 1",
+    "metroTitle": "Το νέο Μετρό Θεσσαλονίκης",
+    "metroTitleEn": "Thessaloniki’s new Metro",
+    "metroText": "Από τον Νέο Σιδηροδρομικό Σταθμό πάρτε τη Γραμμή 1 προς Νέα Ελβετία. Κατεβείτε στη Βενιζέλου, δύο στάσεις μετά. Πριν βγείτε, αξίζει να δείτε τα αρχαιολογικά ευρήματα μέσα στον σταθμό. Συνεχίστε με τα πόδια προς τη θάλασσα και τα Λαδάδικα. Εναλλακτικά, μπορείτε να κατεβείτε στη Δημοκρατίας.",
+    "metroTextEn": "From the New Railway Station, take Line 1 towards Nea Elvetia. Get off at Venizelou, two stops away. Take a moment to see the archaeological remains inside the station, then walk towards the waterfront and Ladadika. Dimokratias is another nearby stop.",
+    "walkLabel": "Με τα πόδια από Βενιζέλου",
+    "walkLabelEn": "Walk from Venizelou",
+    "stationLink": "Σταθμοί στον χάρτη",
+    "stationLinkEn": "Map of stations",
+    "hoursLabel": "Ωράριο και ανακοινώσεις",
+    "hoursLabelEn": "Hours and service updates"
+  }
+}

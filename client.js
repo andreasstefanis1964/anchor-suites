@@ -50,15 +50,8 @@ forecast()
 setInterval(forecast,900000)
 select('.actions a').addEventListener('click',e=>e.currentTarget.hash=location.hash)
 addEventListener('scroll',()=>select('header').classList.toggle('solid',scrollY>20),{passive:true})
-const home=['Anchor Suites',40.634984,22.936391,lang('Ναυμαχίας Έλλης 4','4 Navmachias Ellis')]
-const groups=[
- [[lang('Λευκός Πύργος','White Tower'),40.6264,22.9484,lang('Λεωφόρος Νίκης','Nikis Avenue')],[lang('Πλατεία Αριστοτέλους','Aristotelous Square'),40.6325,22.9409,lang('Παραλία','Waterfront')],[lang('Ροτόντα','Rotunda'),40.6332,22.9528,lang('Πλατεία Αγίου Γεωργίου','Agios Georgios Square')]],
- [[lang('Παλάτι','Palati'),40.63521,22.93689,lang('Πλατεία Μοριχόβου 3','3 Morichovou Square')],[lang('Φουλ του Μεζέ','Full tou Meze'),40.63493,22.93753,lang('Κατούνη 3','3 Katouni Street')]],
- [[lang('Παραλία Περαίας','Perea Beach'),40.5101,22.9256,lang('Θερμαϊκός','Thermaikos')],[lang('Παραλία Αγίας Τριάδας','Agia Triada Beach'),40.5009,22.8765,lang('Θερμαϊκός','Thermaikos')]],
- [[lang('Αρχαιολογικό Μουσείο','Archaeological Museum'),40.6252,22.9524,lang('Μανόλη Ανδρόνικου 6','6 Manoli Andronikou')],[lang('Μουσείο Βυζαντινού Πολιτισμού','Museum of Byzantine Culture'),40.6239,22.9554,lang('Λεωφόρος Στρατού 2','2 Stratou Avenue')]],
- [[lang('Σταθμός Βενιζέλου','Venizelou Metro Station'),40.63694,22.94194,lang('Γραμμή 1','Line 1')],[lang('Σταθμός Δημοκρατίας','Dimokratias Metro Station'),40.64111,22.93417,lang('Γραμμή 1','Line 1')]],
- [[lang('Αεροδρόμιο Μακεδονία','Macedonia Airport'),40.5201,22.9709,'SKG'],[lang('Λιμάνι Θεσσαλονίκης','Port of Thessaloniki'),40.6339,22.9345,lang('Επιβατικός σταθμός Μακεδονία','Makedonia Passenger Terminal')]]
-]
+const {home,groups}=JSON.parse(select('#map-data').textContent)
+const safeText=value=>value.replaceAll('&','&amp;').replaceAll('<','&lt;')
 addEventListener('DOMContentLoaded',()=>{
  const map=window.L && L.map('citymap',{scrollWheelZoom:false})
  const layer=map && L.layerGroup().addTo(map)
@@ -71,21 +64,22 @@ addEventListener('DOMContentLoaded',()=>{
   layer?.clearLayers()
   const list=select('#places')
   list.replaceChildren()
-  const points=[home,...groups[id]]
+  const {points:items,inbound}=groups[id]||{points:[],inbound:false}
+  const points=[home,...items]
   map?.fitBounds(points.map(p=>p.slice(1,3)),{padding:[40,50],maxZoom:17,animate:false})
-  points.forEach(([name,lat,lon,detail],i)=>{
-   const target=id===2?lat+','+lon:name+(id===1?', '+detail:'')+', Thessaloniki'
+  points.forEach(([title,lat,lon,subtitle,mode],i)=>{
+   const name=safeText(title),detail=safeText(subtitle)
    const base='https://www.google.com/maps/dir/?api=1&'
-   const hotel=encodeURIComponent('Anchor Suites, Navmachias Ellis 4, Thessaloniki')
-   const place=encodeURIComponent(target)
-   const url=base+(!i?'destination='+hotel:id>=4?'origin='+place+'&destination='+hotel:'origin='+hotel+'&destination='+place)+'&travelmode='+(id===2||!i||(id===5&&i===1)?'driving':'walking')
-   const link='<a href="'+url+'">'+(i&&id>=4?lang('Προς τις σουίτες','To the suites'):lang('Οδηγίες','Directions'))+' ↗</a>'
+   const hotel=encodeURIComponent(home.slice(1,3).join(','))
+   const place=encodeURIComponent(lat+','+lon)
+   const url=base+(!i?'destination='+hotel:inbound?'origin='+place+'&destination='+hotel:'origin='+hotel+'&destination='+place)+'&travelmode='+(i?mode:'driving')
+   const link='<a href="'+url+'">'+(i&&inbound?lang('Προς τις σουίτες','To the suites'):lang('Οδηγίες','Directions'))+' ↗</a>'
    const badge='<span class="pin '+(i?'':'base')+'">'+(i||'⚓︎')+'</span>'
    const row=document.createElement('div')
    row.innerHTML='<button>'+badge+'<span>'+name+'<small>'+detail+'</small></span></button>'+link
    list.append(row)
    if(!map){row.querySelector('button').onclick=()=>row.querySelector('a').click();return}
-   const marker=L.marker([lat,lon],{title:name,keyboard:true,icon:L.divIcon({html:badge,className:'point',iconSize:[32,32]})}).addTo(layer)
+   const marker=L.marker([lat,lon],{title,keyboard:true,icon:L.divIcon({html:badge,className:'point',iconSize:[32,32]})}).addTo(layer)
    marker.bindPopup('<strong>'+name+'</strong><br>'+detail+'<br>'+link,{offset:[0,-10]})
    row.querySelector('button').onclick=()=>{
     map.setView([lat,lon],16,{animate:false})

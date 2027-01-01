@@ -1,0 +1,386 @@
+[
+  {
+    "name": "cityMap",
+    "type": "document",
+    "title": "Διαδραστικός χάρτης",
+    "fields": [
+      {
+        "name": "title",
+        "title": "Τίτλος χάρτη · EL",
+        "type": "string"
+      },
+      {
+        "name": "titleEn",
+        "title": "Τίτλος χάρτη · EN",
+        "type": "string"
+      },
+      {
+        "name": "hotel",
+        "title": "Κατάλυμα",
+        "type": "object",
+        "fields": [
+          {
+            "name": "name",
+            "title": "Όνομα · EL",
+            "type": "string"
+          },
+          {
+            "name": "nameEn",
+            "title": "Όνομα · EN",
+            "type": "string"
+          },
+          {
+            "name": "detail",
+            "title": "Διεύθυνση ή σύντομη περιγραφή · EL",
+            "type": "string"
+          },
+          {
+            "name": "detailEn",
+            "title": "Διεύθυνση ή σύντομη περιγραφή · EN",
+            "type": "string"
+          },
+          {
+            "name": "lat",
+            "title": "Γεωγραφικό πλάτος",
+            "type": "number"
+          },
+          {
+            "name": "lon",
+            "title": "Γεωγραφικό μήκος",
+            "type": "number"
+          }
+        ]
+      },
+      {
+        "name": "categories",
+        "title": "Κατηγορίες και σημεία",
+        "type": "array",
+        "of": [
+          {
+            "type": "object",
+            "name": "categories",
+            "title": "Κατηγορία",
+            "fields": [
+              {
+                "name": "name",
+                "title": "Κατηγορία · EL",
+                "type": "string"
+              },
+              {
+                "name": "nameEn",
+                "title": "Κατηγορία · EN",
+                "type": "string"
+              },
+              {
+                "name": "kind",
+                "title": "Σύνδεση με οδηγό",
+                "type": "string",
+                "options": {
+                  "list": [
+                    {
+                      "value": "metro",
+                      "title": "Μετρό"
+                    },
+                    {
+                      "value": "arrival",
+                      "title": "Πρόσβαση"
+                    },
+                    {
+                      "value": "other",
+                      "title": "Άλλη"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "points",
+                "title": "Σημεία",
+                "type": "array",
+                "of": [
+                  {
+                    "type": "object",
+                    "name": "points",
+                    "title": "Σημείο",
+                    "fields": [
+                      {
+                        "name": "name",
+                        "title": "Όνομα · EL",
+                        "type": "string"
+                      },
+                      {
+                        "name": "nameEn",
+                        "title": "Όνομα · EN",
+                        "type": "string"
+                      },
+                      {
+                        "name": "detail",
+                        "title": "Διεύθυνση ή σύντομη περιγραφή · EL",
+                        "type": "string"
+                      },
+                      {
+                        "name": "detailEn",
+                        "title": "Διεύθυνση ή σύντομη περιγραφή · EN",
+                        "type": "string"
+                      },
+                      {
+                        "name": "lat",
+                        "title": "Γεωγραφικό πλάτος",
+                        "type": "number"
+                      },
+                      {
+                        "name": "lon",
+                        "title": "Γεωγραφικό μήκος",
+                        "type": "number"
+                      },
+                      {
+                        "name": "mode",
+                        "title": "Μετακίνηση",
+                        "type": "string",
+                        "options": {
+                          "list": [
+                            {
+                              "value": "walking",
+                              "title": "Με τα πόδια"
+                            },
+                            {
+                              "value": "driving",
+                              "title": "Οδικώς"
+                            },
+                            {
+                              "value": "transit",
+                              "title": "Δημόσια συγκοινωνία"
+                            },
+                            {
+                              "value": "bicycling",
+                              "title": "Ποδήλατο"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "name": "hidden",
+                        "title": "Απόκρυψη",
+                        "type": "boolean"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "travelGuide",
+    "type": "document",
+    "title": "Ταξιδιωτικός οδηγός",
+    "fields": [
+      {
+        "name": "title",
+        "title": "Τίτλος πρόσβασης · EL",
+        "type": "string"
+      },
+      {
+        "name": "titleEn",
+        "title": "Τίτλος πρόσβασης · EN",
+        "type": "string"
+      },
+      {
+        "name": "routes",
+        "title": "Τρόποι πρόσβασης",
+        "type": "array",
+        "of": [
+          {
+            "type": "object",
+            "name": "routes",
+            "title": "Διαδρομή",
+            "fields": [
+              {
+                "name": "name",
+                "title": "Τίτλος · EL",
+                "type": "string"
+              },
+              {
+                "name": "nameEn",
+                "title": "Τίτλος · EN",
+                "type": "string"
+              },
+              {
+                "name": "description",
+                "title": "Περιγραφή · EL",
+                "type": "text"
+              },
+              {
+                "name": "descriptionEn",
+                "title": "Περιγραφή · EN",
+                "type": "text"
+              },
+              {
+                "name": "icon",
+                "title": "Εικονίδιο",
+                "type": "string",
+                "options": {
+                  "list": [
+                    {
+                      "value": "air",
+                      "title": "Αεροπλάνο"
+                    },
+                    {
+                      "value": "ship",
+                      "title": "Πλοίο"
+                    },
+                    {
+                      "value": "car",
+                      "title": "Αυτοκίνητο"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "origin",
+                "title": "Αφετηρία Google Maps (κενό για τρέχουσα θέση)",
+                "type": "string"
+              },
+              {
+                "name": "mode",
+                "title": "Μετακίνηση",
+                "type": "string",
+                "options": {
+                  "list": [
+                    {
+                      "value": "walking",
+                      "title": "Με τα πόδια"
+                    },
+                    {
+                      "value": "driving",
+                      "title": "Οδικώς"
+                    },
+                    {
+                      "value": "transit",
+                      "title": "Δημόσια συγκοινωνία"
+                    },
+                    {
+                      "value": "bicycling",
+                      "title": "Ποδήλατο"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "arrivalLink",
+        "title": "Σύνδεσμος προς χάρτη άφιξης · EL",
+        "type": "string"
+      },
+      {
+        "name": "arrivalLinkEn",
+        "title": "Σύνδεσμος προς χάρτη άφιξης · EN",
+        "type": "string"
+      },
+      {
+        "name": "metroTitle",
+        "title": "Τίτλος μετρό · EL",
+        "type": "string"
+      },
+      {
+        "name": "metroTitleEn",
+        "title": "Τίτλος μετρό · EN",
+        "type": "string"
+      },
+      {
+        "name": "line",
+        "title": "Γραμμή · EL",
+        "type": "string"
+      },
+      {
+        "name": "lineEn",
+        "title": "Γραμμή · EN",
+        "type": "string"
+      },
+      {
+        "name": "stations",
+        "title": "Σταθμοί με σειρά διαδρομής",
+        "type": "array",
+        "of": [
+          {
+            "type": "object",
+            "name": "stations",
+            "title": "Σταθμός",
+            "fields": [
+              {
+                "name": "name",
+                "title": "Όνομα · EL",
+                "type": "string"
+              },
+              {
+                "name": "nameEn",
+                "title": "Όνομα · EN",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "metroText",
+        "title": "Περιγραφή μετρό · EL",
+        "type": "text"
+      },
+      {
+        "name": "metroTextEn",
+        "title": "Περιγραφή μετρό · EN",
+        "type": "text"
+      },
+      {
+        "name": "walkOrigin",
+        "title": "Αφετηρία πεζής διαδρομής Google Maps",
+        "type": "string"
+      },
+      {
+        "name": "walkLabel",
+        "title": "Τίτλος πεζής διαδρομής · EL",
+        "type": "string"
+      },
+      {
+        "name": "walkLabelEn",
+        "title": "Τίτλος πεζής διαδρομής · EN",
+        "type": "string"
+      },
+      {
+        "name": "stationLink",
+        "title": "Σύνδεσμος σταθμών · EL",
+        "type": "string"
+      },
+      {
+        "name": "stationLinkEn",
+        "title": "Σύνδεσμος σταθμών · EN",
+        "type": "string"
+      },
+      {
+        "name": "hoursLabel",
+        "title": "Τίτλος ωραρίου · EL",
+        "type": "string"
+      },
+      {
+        "name": "hoursLabelEn",
+        "title": "Τίτλος ωραρίου · EN",
+        "type": "string"
+      },
+      {
+        "name": "hoursUrl",
+        "title": "Σύνδεσμος ωραρίου · EL",
+        "type": "url"
+      },
+      {
+        "name": "hoursUrlEn",
+        "title": "Σύνδεσμος ωραρίου · EN",
+        "type": "url"
+      }
+    ]
+  }
+]
