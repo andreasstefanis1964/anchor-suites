@@ -1,5 +1,6 @@
 const select=s=>document.querySelector(s)
-const slides=document.querySelectorAll('.slide'), images=document.querySelectorAll('.grid img')
+const slides=document.querySelectorAll('.slide')
+let images
 const menu=select('#menu'),dialog=select('dialog')
 let current=0,index=0
 function toggle(open){
@@ -12,10 +13,18 @@ select('nav').onclick=()=>toggle(false)
 function show(n){
  index=(n+images.length)%images.length
  const photo=dialog.querySelector('img')
- photo.src=images[index].src
+ photo.src=images[index].dataset.full||images[index].src
+ select('.photoCaption').textContent=images[index].dataset.full?images[index].alt:''
  photo.alt=images[index].alt
 }
-images.forEach((img,i)=>img.parentElement.onclick=()=>{show(i);dialog.showModal()})
+document.querySelectorAll('.grid,.strip').forEach(group=>{
+ const photos=group.querySelectorAll('img')
+ photos.forEach((img,i)=>img.parentElement.onclick=()=>{
+  images=photos
+  show(i)
+  dialog.showModal()
+ })
+})
 select('.close').onclick=()=>dialog.close()
 function step(d){
  if(dialog.open)return show(index+d)

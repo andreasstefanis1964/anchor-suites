@@ -77,6 +77,28 @@
           "type": "image"
         }
       ]
+    },
+    {
+      "name": "terracePhotos",
+      "title": "Βεράντα και υδρομασάζ",
+      "type": "array",
+      "of": [
+        {
+          "type": "image",
+          "fields": [
+            {
+              "name": "caption",
+              "title": "Λεζάντα · EL",
+              "type": "string"
+            },
+            {
+              "name": "captionEn",
+              "title": "Caption · EN",
+              "type": "string"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

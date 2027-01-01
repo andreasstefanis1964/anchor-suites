@@ -45,9 +45,22 @@ function guide(t,data,en){
  <h2>${label('metroTitle')}</h2>
  <div class="metroline">${(travel.stations||[]).map(station=>`<span>${escapeHtml(local(station,'name'))}</span>`).join('')}</div>
  <p>${label('metroText')}</p>
+ ${photoStrip(travel,'metroPhotos',en)}
  <div class="metroactions"><a href="${directions(travel.walkOrigin,'walking')}">${label('walkLabel')} ↗</a>${jump('metro','stationLink')}${hours.startsWith('https://')?`<a href="${escapeHtml(hours)}">${label('hoursLabel')} ↗</a>`:''}</div></section>
  <section id="explore"><div class="label">06 &nbsp; / &nbsp; ${t('Οδηγός πόλης','City guide')}</div><h2>${escapeHtml(local(map,'title'))}</h2>
  <script type="application/json" id="map-data">${mapData}</script>
  <div class="filters">${categories.map((c,i)=>`<button data-filter="${i}" aria-pressed="${i===0}">${escapeHtml(local(c,'name'))}</button>`).join('')}</div>
  <div class="atlas"><div id="citymap" aria-label="${t('Χάρτης Θεσσαλονίκης','Map of Thessaloniki')}"></div><div id="places"></div></div></section>`
+}
+
+function photoStrip(travel,key,en){
+ const cards=(travel[key]||[]).map((photo,i)=>{
+  const match=/^image-([a-zA-Z0-9]+-\d+x\d+)-([a-z]+)$/.exec(photo.asset?._ref)
+  if(!match)return ''
+  const url='https://cdn.sanity.io/images/b79lwwx6/production/'+match[1]+'.'+match[2]
+  const caption=escapeHtml((en?photo.captionEn:photo.caption)||photo.caption||photo.captionEn||('Thessaloniki · '+(i+1)))
+  return `<button type="button"><img loading="lazy" decoding="async" src="${url}?w=840&auto=format" data-full="${url}?w=1600&auto=format" alt="${caption}">${key==='terracePhotos'?'':'<span>'+caption+'</span>'}</button>`
+ }).join('')
+ if(key==='terracePhotos')return cards
+ return cards?`<div class="strip" id="${key}">${cards}</div>`:''
 }

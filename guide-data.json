@@ -290,6 +290,80 @@
     "stationLink": "Σταθμοί στον χάρτη",
     "stationLinkEn": "Map of stations",
     "hoursLabel": "Ωράριο και ανακοινώσεις",
-    "hoursLabelEn": "Hours and service updates"
+    "hoursLabelEn": "Hours and service updates",
+    "cityPhotos": [
+      {
+        "_type": "image",
+        "_key": "photo0277",
+        "asset": {
+          "_type": "reference",
+          "_ref": "image-d650a138b3d9a0cf52ddd6336b60337bf6d8586a-1600x1200-webp"
+        },
+        "caption": "Ιερός Ναός Αγίου Δημητρίου",
+        "captionEn": "Church of Saint Demetrios"
+      },
+      {
+        "_type": "image",
+        "_key": "photo0278",
+        "asset": {
+          "_type": "reference",
+          "_ref": "image-a72e1e4d16d229c68d8494370e6da683453dc3b2-1600x1200-webp"
+        },
+        "caption": "Το Ωδείο της Ρωμαϊκής Αγοράς",
+        "captionEn": "The Odeon of the Roman Forum"
+      },
+      {
+        "_type": "image",
+        "_key": "photo0279",
+        "asset": {
+          "_type": "reference",
+          "_ref": "image-9d33fa926af8db9ec9ac8c10aa488bac0e88c6d7-1600x1200-webp"
+        },
+        "caption": "Στην αγορά της Θεσσαλονίκης",
+        "captionEn": "At the Thessaloniki market"
+      }
+    ],
+    "metroPhotos": [
+      {
+        "_type": "image",
+        "_key": "photo6959",
+        "asset": {
+          "_type": "reference",
+          "_ref": "image-1a9277e65bf9829d180cd2ab5c5ab6030bec25c2-1600x2133-webp"
+        },
+        "caption": "Συρμός προς τον Νέο Σιδηροδρομικό Σταθμό",
+        "captionEn": "Train towards the New Railway Station"
+      },
+      {
+        "_type": "image",
+        "_key": "photo6960",
+        "asset": {
+          "_type": "reference",
+          "_ref": "image-6f65e8471636b94b0d684682fa9669c043fc3a2b-1600x1200-webp"
+        },
+        "caption": "Στην αποβάθρα του Μετρό Θεσσαλονίκης",
+        "captionEn": "On the Thessaloniki Metro platform"
+      },
+      {
+        "_type": "image",
+        "_key": "photo6963",
+        "asset": {
+          "_type": "reference",
+          "_ref": "image-5880a4d5c07bc046a84c55cafb49a1188f947da8-1600x1200-webp"
+        },
+        "caption": "Προβολή των ανασκαφών στο Μετρό",
+        "captionEn": "Excavation images inside the Metro"
+      },
+      {
+        "_type": "image",
+        "_key": "photo6962",
+        "asset": {
+          "_type": "reference",
+          "_ref": "image-b8233c7651b9e5542dc94e226edc58416554e606-1600x1200-webp"
+        },
+        "caption": "Ο μαρμαρόστρωτος δρόμος στην έκθεση του σταθμού Αγίας Σοφίας",
+        "captionEn": "The marble-paved road on display at Agias Sofias station"
+      }
+    ]
   }
 }

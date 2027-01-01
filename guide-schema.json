@@ -380,6 +380,50 @@
         "name": "hoursUrlEn",
         "title": "Σύνδεσμος ωραρίου · EN",
         "type": "url"
+      },
+      {
+        "name": "cityPhotos",
+        "title": "Φωτογραφίες Θεσσαλονίκης",
+        "type": "array",
+        "of": [
+          {
+            "type": "image",
+            "fields": [
+              {
+                "name": "caption",
+                "title": "Λεζάντα · EL",
+                "type": "string"
+              },
+              {
+                "name": "captionEn",
+                "title": "Caption · EN",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "metroPhotos",
+        "title": "Φωτογραφίες μετρό",
+        "type": "array",
+        "of": [
+          {
+            "type": "image",
+            "fields": [
+              {
+                "name": "caption",
+                "title": "Λεζάντα · EL",
+                "type": "string"
+              },
+              {
+                "name": "captionEn",
+                "title": "Caption · EN",
+                "type": "string"
+              }
+            ]
+          }
+        ]
       }
     ]
   }

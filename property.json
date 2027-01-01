@@ -10,5 +10,47 @@
   "addressEn": "4 Navmachias Ellis, 546 25 Thessaloniki",
   "phone": "+30 697 815 4776",
   "email": "anchorsuites.thess@gmail.com",
-  "booking": "https://book.roompanda.com/anschorsuites"
+  "booking": "https://book.roompanda.com/anschorsuites",
+  "terracePhotos": [
+    {
+      "_type": "image",
+      "_key": "photo6981",
+      "asset": {
+        "_type": "reference",
+        "_ref": "image-69092338630116e2174c3303cd81e486b3b7812d-1800x1350-webp"
+      },
+      "caption": "Το υδρομασάζ στο απογευματινό φως",
+      "captionEn": "The hot tub in the evening light"
+    },
+    {
+      "_type": "image",
+      "_key": "photo6979",
+      "asset": {
+        "_type": "reference",
+        "_ref": "image-0a15afc1b6e698a723d5f5e3c016f20653383e49-1800x1350-webp"
+      },
+      "caption": "Θέα προς το λιμάνι της Θεσσαλονίκης",
+      "captionEn": "A view towards the port of Thessaloniki"
+    },
+    {
+      "_type": "image",
+      "_key": "photo6970",
+      "asset": {
+        "_type": "reference",
+        "_ref": "image-64387c1037f498905c66becee05b82ef6c60a877-1800x1350-webp"
+      },
+      "caption": "Η βεράντα πάνω από τις στέγες της πόλης",
+      "captionEn": "The terrace above the city rooftops"
+    },
+    {
+      "_type": "image",
+      "_key": "photo6972",
+      "asset": {
+        "_type": "reference",
+        "_ref": "image-515d8e4d210a8b4bfae2f0e6c37c8189905c30d3-1800x1350-webp"
+      },
+      "caption": "Ηλιοβασίλεμα από τη βεράντα",
+      "captionEn": "Sunset from the terrace"
+    }
+  ]
 }

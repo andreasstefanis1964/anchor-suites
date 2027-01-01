@@ -158,3 +158,16 @@ header{border-bottom-color:#cba04b70;background:linear-gradient(#171410df,#17141
 .hero .label:before,.count em{background:#e2bf70}
 nav a:hover,footer a:hover{text-decoration-color:#cfa74d}
 @media(max-width:850px){header .brand img{height:61px;width:61px}}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:start;margin-top:32px}
+#cityPhotos{grid-template-columns:repeat(3,minmax(0,1fr));margin:0 var(--pad) 7vw}
+#location:has(+ #cityPhotos){padding-bottom:32px}
+.strip button{text-align:left;cursor:zoom-in}
+.strip img{aspect-ratio:4/3;height:auto}
+#metroPhotos img{aspect-ratio:3/4}
+.strip span{display:flex;justify-content:space-between;gap:8px;font-size:14px;line-height:1.45;margin-top:12px}
+.strip span:after{content:'⤢';font-size:20px;line-height:1}
+.strip button:hover span{text-decoration:underline;text-underline-offset:4px}
+.photoCaption:not(:empty){text-align:center;padding-top:12px;font-size:15px}
+dialog:has(.photoCaption:not(:empty)) img{height:calc(87dvh - 110px)}
+@media(max-width:850px){.strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.strip span{font-size:13px}}
+@media(max-width:650px){#cityPhotos{grid-template-columns:1fr;margin-bottom:58px}}
